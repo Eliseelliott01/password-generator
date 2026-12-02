@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Password Generator</title>
+<style>
+body{font-family:Arial;background:#dcfce7;padding:30px}
+main{max-width:450px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{padding:12px;margin:8px 0}
+#output{width:95%;box-sizing:border-box}
+button{background:#15803d;color:white;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Password Generator</h1>
+<label>Password Length</label>
+<input id="length" type="number" min="8" max="64" value="16">
+<br>
+<label><input type="checkbox" id="upper" checked> Uppercase</label><br>
+<label><input type="checkbox" id="lower" checked> Lowercase</label><br>
+<label><input type="checkbox" id="numbers" checked> Numbers</label><br>
+<label><input type="checkbox" id="symbols" checked> Symbols</label><br>
+<button onclick="generate()">Generate Password</button>
+<input id="output" readonly placeholder="Your password">
+<button onclick="copyPassword()">Copy Password</button>
+<p id="message"></p>
+</main>
+<script>
+function generate(){
+let n=Number(length.value),chars="";
+if(!Number.isInteger(n)||n<8||n>64){
+message.textContent="Choose a length from 8 to 64.";return;
+}
+if(upper.checked)chars+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+if(lower.checked)chars+="abcdefghijklmnopqrstuvwxyz";
+if(numbers.checked)chars+="0123456789";
+if(symbols.checked)chars+="!@#$%^&*_-+=";
+if(!chars){message.textContent="Select at least one option.";return;}
+let result="";
+let random=new Uint32Array(n);
+crypto.getRandomValues(random);
+for(let x of random)result+=chars[x%chars.length];
+output.value=result;message.textContent="Password generated locally.";
+}
+async function copyPassword(){
+if(!output.value){message.textContent="Generate a password first.";return;}
+try{
+await navigator.clipboard.writeText(output.value);
+message.textContent="Copied successfully.";
+}catch(e){message.textContent="Clipboard access unavailable.";}
+}
+</script>
+</body>
+</html>
