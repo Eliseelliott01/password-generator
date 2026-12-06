@@ -4,3 +4,6 @@ Choose your preferred password length and generate a random password.
 Generate a random password with 16 characters.
 ## Project Goals
 Support the creation of strong and random passwords.
+## Key Benefits
+- Random password creation
+- Flexible password options
