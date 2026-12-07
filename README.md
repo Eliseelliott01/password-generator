@@ -7,3 +7,5 @@ Support the creation of strong and random passwords.
 ## Key Benefits
 - Random password creation
 - Flexible password options
+## Future Improvements
+- Add more password customization options.
