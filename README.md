@@ -9,3 +9,5 @@ Support the creation of strong and random passwords.
 - Flexible password options
 ## Future Improvements
 - Add more password customization options.
+## Usage Tips
+Use unique passwords for different accounts.
