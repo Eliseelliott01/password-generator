@@ -11,3 +11,5 @@ Support the creation of strong and random passwords.
 - Add more password customization options.
 ## Usage Tips
 Use unique passwords for different accounts.
+## Testing Checklist
+- [ ] Verify that generated passwords match the selected length.
